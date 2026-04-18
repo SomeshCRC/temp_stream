@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Streaming Service</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #020617;
+      color: #fff;
+      text-align: center;
+    }
+
+    h1 {
+      margin: 20px 0;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: auto;
+    }
+
+    video {
+      width: 100%;
+      border-radius: 10px;
+      background: black;
+    }
+
+    .controls {
+      margin-top: 10px;
+    }
+
+    button {
+      padding: 10px 15px;
+      margin: 5px;
+      border: none;
+      border-radius: 5px;
+      background: #22c55e;
+      color: #000;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #16a34a;
+    }
+
+    .progress {
+      margin-top: 10px;
+      font-size: 14px;
+      color: #94a3b8;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Streaming Service</h1>
+
+<div class="container">
+  <video id="videoPlayer" controls>
+    <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+    Your browser does not support video.
+  </video>
+
+  <div class="controls">
+    <button onclick="saveProgress()">Save Progress</button>
+    <button onclick="resumePlayback()">Resume</button>
+  </div>
+
+  <div class="progress" id="progressText">
+    Progress: 0 seconds
+  </div>
+</div>
+
+<script>
+  const video = document.getElementById("videoPlayer");
+  const progressText = document.getElementById("progressText");
+
+  // Update progress display
+  video.addEventListener("timeupdate", () => {
+    progressText.innerText = "Progress: " + Math.floor(video.currentTime) + " seconds";
+  });
+
+  function saveProgress() {
+    localStorage.setItem("video-progress", video.currentTime);
+    alert("Progress saved!");
+  }
+
+  function resumePlayback() {
+    const savedTime = localStorage.getItem("video-progress");
+    if (savedTime) {
+      video.currentTime = savedTime;
+      video.play();
+    } else {
+      alert("No saved progress");
+    }
+  }
+</script>
+
+</body>
+</html>
